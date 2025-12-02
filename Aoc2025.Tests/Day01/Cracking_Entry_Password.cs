@@ -101,13 +101,13 @@ namespace Aoc2025.Tests.Day01
                 R14
                 L82
                 """)
-                .SetName("SampleInput")
+                .SetName("{m}-Example")
                 .Returns(3);
 
             yield return new TestCaseData(
                 new StreamReader(typeof(Cracking_Entry_Password).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day01.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult()
                 )
-                .SetName("RealInput")
+                .SetName("{m}-Input")
                 .Returns(1055);
         }
         static IEnumerable<TestCaseData> PassedZeroTestCases()
@@ -127,14 +127,14 @@ namespace Aoc2025.Tests.Day01
                 """,
                 true
                 )
-                .SetName("SampleInput")
+                .SetName("{m}-Example")
                 .Returns(6);
 
             yield return new TestCaseData(
                 new StreamReader(typeof(Cracking_Entry_Password).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day01.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult(),
                 true
                 )
-                .SetName("RealInput")
+                .SetName("{m}-Input")
                 .Returns(6386);
         }
     }
