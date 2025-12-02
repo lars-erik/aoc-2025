@@ -2,7 +2,7 @@
 
 namespace Aoc2025.Tests.Day01
 {
-    public class Cracking_Safe
+    public class Cracking_Entry_Password
     {
         private const int StartValue = 50;
 
@@ -85,8 +85,7 @@ namespace Aoc2025.Tests.Day01
 
             return zeroes;
         }
-
-
+        
         static IEnumerable<TestCaseData> EndAtZeroTestCases()
         {
             yield return new TestCaseData(
@@ -106,7 +105,7 @@ namespace Aoc2025.Tests.Day01
                 .Returns(3);
 
             yield return new TestCaseData(
-                new StreamReader(typeof(Cracking_Safe).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day01.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult()
+                new StreamReader(typeof(Cracking_Entry_Password).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day01.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult()
                 )
                 .SetName("RealInput")
                 .Returns(1055);
@@ -132,7 +131,7 @@ namespace Aoc2025.Tests.Day01
                 .Returns(6);
 
             yield return new TestCaseData(
-                new StreamReader(typeof(Cracking_Safe).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day01.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult(),
+                new StreamReader(typeof(Cracking_Entry_Password).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day01.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult(),
                 true
                 )
                 .SetName("RealInput")
