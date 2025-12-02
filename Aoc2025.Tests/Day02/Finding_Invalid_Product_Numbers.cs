@@ -11,7 +11,7 @@ public class Finding_Invalid_Product_Numbers
         var invalids = new List<long>();
         foreach (var range in ranges)
         {
-            foreach (var number in range)
+            for (var number = range[0]; number <= range[1]; number++)
             {
                 var length = Math.Floor(Math.Log10(number)) + 1;
                 if (length % 2 == 0)
@@ -49,12 +49,13 @@ public class Finding_Invalid_Product_Numbers
         var invalids = new List<long>();
         foreach (var range in ranges)
         {
-            foreach (var number in range)
+            for (var number = range[0]; number <= range[1]; number++)
             {
                 var length = (int)Math.Floor(Math.Log10(number)) + 1;
                 var halfLength = length / 2;
                 for (var seqLen = halfLength; seqLen > 0; seqLen--)
                 {
+                    // TODO: Look into better ways of determining periodicity.
                     var asString = number.ToString();
                     var chunks = asString.Chunk(seqLen).ToArray();
                     if (chunks.All(c => c.SequenceEqual(chunks[0])))
@@ -88,16 +89,7 @@ public class Finding_Invalid_Product_Numbers
                 x
                     .Split('-')
                     .Select(y => Convert.ToInt64(y)).ToArray()
-            )
-            .Select(x =>
-            {
-                var list = new long[x[1] - x[0] + 1];
-                for (long i = x[0]; i <= x[1]; i++)
-                {
-                    list[i - x[0]] = i;
-                }
-                return list;
-            });
+            );
         return ranges;
     }
 
