@@ -10,10 +10,12 @@
 
   <ItemGroup>
     <None Remove="Day01\input.txt" />
+    <None Remove="Day03\input.txt" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Day01\input.txt" />
+    <EmbeddedResource Include="Day03\input.txt" />
   </ItemGroup>
 
   <ItemGroup>
