@@ -1,13 +1,6 @@
-﻿using Aoc2025.Tests.Day03;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Aoc2025.Tests.Day04;
 
-namespace Aoc2025.Tests.Day04;
-
-public class Print_Department_Logistics
+public class Print_Department_Logistics : AocTestBase
 {
     private char[][] matrix = null!;
     private char[][] resultMatrix = null!;
@@ -113,7 +106,7 @@ public class Print_Department_Logistics
         width = matrix[0].Length;
     }
 
-    private static readonly object? SampleInput = 
+    private const string SampleInput = 
         """
         ..@@.@@@@.
         @@@.@.@.@@
@@ -127,33 +120,7 @@ public class Print_Department_Logistics
         @.@.@@@.@.
         """;
 
-    public static IEnumerable<TestCaseData> Part_One_Test_Cases()
-    {
-        yield return new TestCaseData(SampleInput)
-        {
-            ExpectedResult = 13,
-            TestName = "{m}_Example"
-        };
+    public static IEnumerable<TestCaseData> Part_One_Test_Cases() => CreateTestCases(typeof(Print_Department_Logistics), SampleInput, 13, 1409);
 
-        yield return new TestCaseData(new StreamReader(typeof(Print_Department_Logistics).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day04.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult())
-        {
-            ExpectedResult = 1409,
-            TestName = "{m}_Input"
-        };
-    }
-
-    public static IEnumerable<TestCaseData> Part_Two_Test_Cases()
-    {
-        yield return new TestCaseData(SampleInput)
-        {
-            ExpectedResult = 43,
-            TestName = "{m}_Example"
-        };
-
-        yield return new TestCaseData(new StreamReader(typeof(Print_Department_Logistics).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day04.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult())
-        {
-            ExpectedResult = 8366,
-            TestName = "{m}_Input"
-        };
-    }
+    public static IEnumerable<TestCaseData> Part_Two_Test_Cases() => CreateTestCases(typeof(Print_Department_Logistics), SampleInput, 43, 8366);
 }

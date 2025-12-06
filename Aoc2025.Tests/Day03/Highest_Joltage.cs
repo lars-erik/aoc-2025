@@ -1,8 +1,9 @@
-﻿using NUnit.Framework.Internal;
+﻿using Aoc2025.Tests.Day04;
+using NUnit.Framework.Internal;
 
 namespace Aoc2025.Tests.Day03;
 
-public class Highest_Joltage
+public class Highest_Joltage : AocTestBase
 {
     [Test]
     [TestCaseSource(nameof(Part_One_Test_Cases))]
@@ -97,48 +98,15 @@ public class Highest_Joltage
         TestContext.Progress.WriteLine(pointerString);
     }
 
-    public static IEnumerable<TestCaseData> Part_One_Test_Cases()
-    {
-        yield return new TestCaseData
-        (
-            """
-            987654321111111
-            811111111111119
-            234234234234278
-            818181911112111
-            """
-        )
-        .SetName("{m}-Example")
-        .Returns(357);
+    private const string SampleInput =
+        """
+        987654321111111
+        811111111111119
+        234234234234278
+        818181911112111
+        """;
 
-        yield return new TestCaseData
-        (
-            new StreamReader(typeof(Highest_Joltage).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day03.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult()
-        )
-        .SetName("{m}-Input")
-        .Returns(17766);
-    }
+    public static IEnumerable<TestCaseData> Part_One_Test_Cases() => CreateTestCases(typeof(Highest_Joltage), SampleInput, 357, 17766);
 
-    public static IEnumerable<TestCaseData> Part_Two_Test_Cases()
-    {
-        yield return new TestCaseData
-        (
-            """
-            987654321111111
-            811111111111119
-            234234234234278
-            818181911112111
-            """
-        )
-        .SetName("{m}-Example")
-        .Returns(3121910778619);
-
-        yield return new TestCaseData
-        (
-            new StreamReader(typeof(Highest_Joltage).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day03.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult()
-        )
-        .SetName("{m}-Input")
-        .Returns(176582889354075);
-
-    }
+    public static IEnumerable<TestCaseData> Part_Two_Test_Cases() => CreateTestCases(typeof(Highest_Joltage), SampleInput, 3121910778619, 176582889354075);
 }

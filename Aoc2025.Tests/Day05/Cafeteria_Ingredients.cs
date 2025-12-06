@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Aoc2025.Tests.Day05;
 
-internal class Cafeteria_Ingredients
+internal class Cafeteria_Ingredients : AocTestBase
 {
     [Test]
     [TestCaseSource(nameof(Part_One_Test_Cases))]
@@ -87,35 +87,25 @@ internal class Cafeteria_Ingredients
 
     public static IEnumerable<TestCaseData> Part_One_Test_Cases()
     {
-        yield return new TestCaseData(SampleInput)
-            .SetName("{m}_Example")
-            .Returns(3);
-
-        var type = typeof(Cafeteria_Ingredients);
-        var @namespace = type.Namespace;
-        yield return new TestCaseData(new StreamReader(type.Assembly.GetManifestResourceStream($"{@namespace}.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult())
-        {
-            ExpectedResult = 615,
-            TestName = "{m}_Input"
-        };
+        return CreateTestCases(
+            typeof(Cafeteria_Ingredients),
+            SampleInput,
+            3,
+            615
+        );
     }
 
     public static IEnumerable<TestCaseData> Part_Two_Test_Cases()
     {
-        yield return new TestCaseData(SampleInput)
-            .SetName("{m}_Example")
-            .Returns(14);
-
-        var type = typeof(Cafeteria_Ingredients);
-        var @namespace = type.Namespace;
-        yield return new TestCaseData(new StreamReader(type.Assembly.GetManifestResourceStream($"{@namespace}.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult())
-        {
-            ExpectedResult = 42,
-            TestName = "{m}_Input"
-        };
+        return CreateTestCases(
+            typeof(Cafeteria_Ingredients), 
+            SampleInput, 
+            14, 
+            353716783056994
+        );
     }
 
-    private const string SampleInput =
+    protected const string SampleInput =
         """
         3-5
         10-14
