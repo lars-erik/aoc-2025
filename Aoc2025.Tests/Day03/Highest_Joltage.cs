@@ -36,40 +36,65 @@ public class Highest_Joltage
         for (var bankIndex = 0; bankIndex < banks.Length; bankIndex++)
         {
             var bank = banks[bankIndex];
-            var digits = new char[12];
-            var currentBatteryIndex = -1;
-            var orderedDigitsWithIndex = bank
-                .Take(bank.Length - 11)
-                .Select((c, i) => (c, i))
-                .OrderByDescending(x => x.c);
-            var firstWithIndex = orderedDigitsWithIndex.First();
-            (digits[0], currentBatteryIndex) = firstWithIndex;
-
-            TestContext.Progress.WriteLine($"{bankIndex}: {bank} => {digits[0]} ");
-
-            for (var digitIndex = 1; digitIndex < 12; digitIndex++)
-            {
-                var remainingBatteries = bank.Length - currentBatteryIndex - digitIndex;
-                orderedDigitsWithIndex = bank
-                    .Skip(currentBatteryIndex + 1)
-                    .Take(remainingBatteries)
-                    .Select((c, i) => (c, i))
-                    .OrderByDescending(x => x.c);
-                var nextDigitWithIndex = orderedDigitsWithIndex.First();
-                digits[digitIndex] = nextDigitWithIndex.c;
-                currentBatteryIndex += nextDigitWithIndex.i;
-
-                TestContext.Progress.WriteLine($"  {digitIndex}: digit: {digits[digitIndex]} remaining: {remainingBatteries} current: {currentBatteryIndex}");
-            }
-
-            var joltage = Convert.ToInt64(String.Concat(digits));
-
-            TestContext.Progress.WriteLine($" - Joltage {joltage}");
+            var joltage = FindHighestNumber(bank);
+            LogAttempt(bankIndex, bank, joltage);
 
             sum += joltage;
         }
 
         return sum;
+    }
+
+    [Test]
+    [TestCase("987654321111111", ExpectedResult = 987654321111)]
+    [TestCase("811111111111119", ExpectedResult = 811111111119)]
+    [TestCase("234234234234278", ExpectedResult = 434234234278)]
+    [TestCase("818181911112111", ExpectedResult = 888911112111)]
+    [TestCase(
+        "2373132532343213331342343333323324363713834443362242454554343333223332333335533234623223382233732244", 
+        ExpectedResult = 882233732244
+    )]
+    public long Finds_Best_Twelve_Individual(string input)
+    {
+        var result = FindHighestNumber(input);
+        LogAttempt(0, input, result);
+        return result;
+    }
+
+    private static long FindHighestNumber(string bank)
+    {
+        var digits = new char[12];
+        var remainingBatteries = bank.Length;
+        var digitsLeft = 12;
+        var currentIndex = 0;
+
+        while(digitsLeft > 0)
+        {
+            var currentOptionsCount = remainingBatteries - digitsLeft + 1;
+            var currentOptions = bank.Substring(0, currentOptionsCount).Select(c => c - 48).ToArray();
+            var max = currentOptions.Max();
+            var maxIndex = currentOptions.IndexOf(max);
+            digits[currentIndex++] = (char)(max + 48);
+            digitsLeft--;
+            bank = bank.Substring(maxIndex + 1);
+            remainingBatteries = bank.Length;
+        }
+
+        return Convert.ToInt64(new string(digits));
+    }
+
+    private static void LogAttempt(int bankIndex, string bank, long joltage)
+    {
+        var joltageString = joltage.ToString();
+        TestContext.Progress.WriteLine($"{bankIndex, 3}: {bank} => {joltage}");
+        var pointerString = "     ";
+        for (var i = 0; i < 12; i++)
+        {
+            var firstIndex = bank.IndexOf(joltageString[i]);
+            pointerString += new string(' ', firstIndex) + "^";
+            bank = bank.Substring(firstIndex + 1);
+        }
+        TestContext.Progress.WriteLine(pointerString);
     }
 
     public static IEnumerable<TestCaseData> Part_One_Test_Cases()
@@ -113,7 +138,7 @@ public class Highest_Joltage
             new StreamReader(typeof(Highest_Joltage).Assembly.GetManifestResourceStream("Aoc2025.Tests.Day03.input.txt")!).ReadToEndAsync().GetAwaiter().GetResult()
         )
         .SetName("{m}-Input")
-        .Returns(42);
+        .Returns(176582889354075);
 
     }
 }
