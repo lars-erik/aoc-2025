@@ -53,7 +53,8 @@ public class Highest_Joltage : AocTestBase
     [TestCase("818181911112111", ExpectedResult = 888911112111)]
     [TestCase(
         "2373132532343213331342343333323324363713834443362242454554343333223332333335533234623223382233732244", 
-        ExpectedResult = 882233732244
+        ExpectedResult = 882233732244,
+        TestName = "{m}_InputSample"
     )]
     public long Finds_Best_Twelve_Individual(string input)
     {
