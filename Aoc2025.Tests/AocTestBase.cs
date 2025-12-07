@@ -1,8 +1,10 @@
-﻿namespace Aoc2025.Tests;
+﻿using NUnit.Framework.Interfaces;
+
+namespace Aoc2025.Tests;
 
 public class AocTestBase
 {
-    protected static IEnumerable<TestCaseData> CreateTestCases(Type type, string sampleInput, long expectedSampleResult, long expectedInputResult)
+    protected static IEnumerable<TestCaseData> CreateTestCases(Type type, string sampleInput, long expectedSampleResult, long expectedInputResult, bool explicitInput = false)
     {
         yield return new TestCaseData(sampleInput)
             .SetName("{m}_Example")
@@ -12,7 +14,8 @@ public class AocTestBase
         yield return new TestCaseData(fullInput)
         {
             ExpectedResult = expectedInputResult,
-            TestName = "{m}_Input"
+            TestName = "{m}_Input",
+            RunState = explicitInput ? RunState.Explicit : RunState.Runnable
         };
     }
 
