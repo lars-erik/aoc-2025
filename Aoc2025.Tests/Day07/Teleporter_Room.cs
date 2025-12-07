@@ -43,38 +43,42 @@ public class Teleporter_Room : AocTestBase
     {
         var lines = input.Split(Environment.NewLine);
         var logger = lines.Length <= 16 ? TestContext.Progress : TextWriter.Null;
-        var beams = new[]{ lines[0].IndexOf('S') };
-        var steps = new List<int[]> { beams };
+        var beamCounts = lines[0].Select(c => c == 'S' ? (long)1 : 0).ToArray();
+        var steps = new List<long[]> { beamCounts };
         for (var y = 2; y < lines.Length; y+=2)
         {
             var line = lines[y];
+            var newBeamCounts = new long[beamCounts.Length];
+            beamCounts.CopyTo(newBeamCounts);
 
-            var splitBeams = beams
-                .Where(b => line[b] == '^')
-                .ToArray();
+            for (var x = 0; x < beamCounts.Length; x++)
+            {
+                if (x < beamCounts.Length - 1 && line[x + 1] == '^')
+                {
+                    newBeamCounts[x] += beamCounts[x + 1];
+                }
 
-            var unsplitBeams = beams
-                .Where(x => !splitBeams.Contains(x))
-                .ToArray();
+                if (x > 0 && line[x - 1] == '^')
+                {
+                    newBeamCounts[x] += beamCounts[x - 1];
+                }
 
-            var newBeams = splitBeams
-                .SelectMany(x => new []{x - 1, x + 1})
-                .Concat(unsplitBeams)
-                .ToArray();
+                if (line[x] == '^')
+                {
+                    newBeamCounts[x] = 0;
+                }
+            }
 
-            beams = newBeams.ToArray();
-
-            logger.WriteLine($"{y}: Split: {String.Join(", ", splitBeams)} ({splitBeams.Length}) Unsplit: {String.Join(", ", unsplitBeams)} ({unsplitBeams.Length}) New: {String.Join(", ", beams)} ({beams.Length})");
-
-            steps.Add(beams);
+            steps.Add(newBeamCounts);
+            beamCounts = newBeamCounts;
         }
 
         foreach (var step in steps)
         {
-            logger.WriteLine(String.Join(", ", step));
+            logger.WriteLine(String.Join(", ", step) + " (" + step.Sum() + ")");
         }
 
-        return beams.Length;
+        return beamCounts.Sum();
     }
 
     private const string SampleInput =
@@ -101,5 +105,5 @@ public class Teleporter_Room : AocTestBase
         => CreateTestCases(typeof(Teleporter_Room), SampleInput, 21, 1630);
     
     public static IEnumerable<TestCaseData> Part_02_Cases()
-        => CreateTestCases(typeof(Teleporter_Room), SampleInput, 40, 42, true);
+        => CreateTestCases(typeof(Teleporter_Room), SampleInput, 40, 47857642990160);
 }
