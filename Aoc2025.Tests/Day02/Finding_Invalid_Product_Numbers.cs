@@ -42,37 +42,49 @@ public class Finding_Invalid_Product_Numbers
 
     [Test]
     [TestCaseSource(nameof(Part_Two_Test_Cases))]
-    public long For_Part_Two_Yields_Sum_Of_Sequences(string input, bool log)
+    public long For_Part_Two_Yields_Sum_Of_Sequences(string input)
     {
         var ranges = ParseInput(input);
-
+        var logger = ranges.Length <= 11 ? TestContext.Progress : TextWriter.Null;
         var invalids = new List<long>();
+
+        var intervals = new Dictionary<int, int[]>
+        {
+            { 1, [] },
+            { 2, [1] },
+            { 3, [1] },
+            { 4, [1, 2] },
+            { 5, [1] },
+            { 6, [1, 2, 3] },
+            { 7, [1] },
+            { 8, [1, 2, 4] },
+            { 9, [1, 2, 3] },
+            { 10, [1, 2, 5] },
+        };
+        
         foreach (var range in ranges)
         {
             for (var number = range[0]; number <= range[1]; number++)
             {
-                var length = (int)Math.Floor(Math.Log10(number)) + 1;
-                var halfLength = length / 2;
-                for (var seqLen = halfLength; seqLen > 0; seqLen--)
+                var rangeIntervals = intervals[DigitCount(number)];
+                foreach (var interval in rangeIntervals)
                 {
-                    // TODO: Look into better ways of determining periodicity.
+                    var isSequence = true;
                     var asString = number.ToString();
-                    var chunks = asString.Chunk(seqLen).ToArray();
-                    if (chunks.All(c => c.SequenceEqual(chunks[0])))
+                    for (var x = 0; x < asString.Length - interval; x++)
                     {
-                        invalids.Add(number);
-
-                        if (log)
+                        isSequence = asString[x] == asString[x + interval];
+                        if (!isSequence)
                         {
-                            TestContext.Progress.WriteLine($"{number,16}: {length,2} {seqLen % 2,1} {String.Join("", chunks[0]),8} INVALID! {invalids.Count}");
+                            break;
                         }
-
-                        break;
                     }
 
-                    if (log)
+                    if (isSequence)
                     {
-                        TestContext.Progress.WriteLine($"{number,16}: {length,2} {seqLen % 2,1} {String.Join("", chunks[0]),8}");
+                        invalids.Add(number);
+                        logger.WriteLine($"{number,16}: {interval} {asString.Substring(0, interval)} INVALID! {invalids.Count}");
+                        break;
                     }
                 }
             }
@@ -81,7 +93,12 @@ public class Finding_Invalid_Product_Numbers
         return invalids.Sum();
     }
 
-    private static IEnumerable<long[]> ParseInput(string input)
+    private static int DigitCount(long number)
+    {
+        return (int)Math.Floor(Math.Log10(number)) + 1;
+    }
+
+    private static long[][] ParseInput(string input)
     {
         var ranges = input
             .Split(',')
@@ -89,7 +106,8 @@ public class Finding_Invalid_Product_Numbers
                 x
                     .Split('-')
                     .Select(y => Convert.ToInt64(y)).ToArray()
-            );
+            )
+            .ToArray();
         return ranges;
     }
 
@@ -124,7 +142,7 @@ public class Finding_Invalid_Product_Numbers
             11-22,95-115,998-1012,1188511880-1188511890,222220-222224,
             1698522-1698528,446443-446449,38593856-38593862,565653-565659,
             824824821-824824827,2121212118-2121212124
-            """.ReplaceLineEndings(""), true)
+            """.ReplaceLineEndings(""))
             .SetName("{m}-Example")
             .Returns(4174379265);
 
@@ -136,7 +154,7 @@ public class Finding_Invalid_Product_Numbers
             197736-309460,112892-187377,336-552,4789179-4964962,726183-793532,595834-656619,1838-3473,
             3529-5102,48-84,92914229-92940627,65847714-65945664,64090783-64286175,419838-474093,
             85-113,34939-52753,14849-30381
-            """.ReplaceLineEndings(""), false)
+            """.ReplaceLineEndings(""))
             .SetName("{m}-Input")
             .Returns(37432260594);
     }
